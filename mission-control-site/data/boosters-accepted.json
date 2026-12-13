@@ -1,7 +1,7 @@
 {
-  "wikipediaRevId": "1390965714",
-  "wikipediaRevAt": "2026-12-11T18:12:37Z",
-  "acceptedAt": "2026-12-12T16:42:46.275Z",
+  "wikipediaRevId": "1391204208",
+  "wikipediaRevAt": "2026-12-13T00:26:50Z",
+  "acceptedAt": "2026-12-13T01:27:04.980Z",
   "license": "CC BY-SA 4.0",
   "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Falcon_9_first-stage_boosters",
   "boosters": [
@@ -1185,7 +1185,7 @@
       "orderFlown": 99,
       "sn": "B1093",
       "vers": "F9 B5",
-      "status": "Active",
+      "status": "Active, launch assigned",
       "description": "18 flights, last Starlink 15-18, Oct 31, OCISLY",
       "flights": 18,
       "first": "2025-04-07",
