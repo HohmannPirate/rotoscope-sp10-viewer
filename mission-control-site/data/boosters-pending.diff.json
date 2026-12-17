@@ -1,10 +1,10 @@
 {
-  "fromRevId": "1391204208",
-  "toRevId": "1391452746",
-  "generatedAt": "2026-12-14T09:52:29.067Z",
+  "fromRevId": "1391452746",
+  "toRevId": "1392054889",
+  "generatedAt": "2026-12-17T16:55:04.995Z",
   "changes": [
     {
-      "sn": "B1103",
+      "sn": "B1093",
       "kind": "changed",
       "fields": {
         "status": {
@@ -12,16 +12,16 @@
           "to": "Active"
         },
         "description": {
-          "from": "7 flights, last USSF-627, Nov 12, OCISLY",
-          "to": "8 flights, last USSF-321, Dec 14, OCISLY"
+          "from": "18 flights, last Starlink 15-18, Oct 31, OCISLY",
+          "to": "19 flights, last USSF-491, Dec 17, OCISLY"
         },
         "flights": {
-          "from": 7,
-          "to": 8
+          "from": 18,
+          "to": 19
         },
         "last": {
-          "from": "2026-11-12",
-          "to": "2026-12-14"
+          "from": "2026-10-31",
+          "to": "2026-12-17"
         }
       }
     }
