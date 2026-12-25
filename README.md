@@ -2,7 +2,7 @@
 
 Public test viewer for Rotoscope spike SP10. The clips on the live site are synthetic. They are generated in GitHub Actions by `spikes/sp10-viewer/make_clips.py` on Ubuntu 24.04, with ffmpeg from apt, NumPy 1.26.4, and Pillow 13.0.0. This repository does not contain the original media files.
 
-Live site: https://spacepirate81.github.io/rotoscope-sp10-viewer/
+Live site: https://hohmannpirate.github.io/rotoscope-sp10-viewer/
 
 The page version stamp is this repository's commit. It is not `7347a6f`.
 

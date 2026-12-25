@@ -5,7 +5,7 @@
 # A suspicious, broken, or unusually large diff is written to the pending files
 # with holdReason and is not published.
 # It also reads the public HullScale issue titled booster-accept (issue #18).
-# Accept when the newest comment by SpacePirate81 is exactly:
+# Accept when the newest comment by HohmannPirate or SpacePirate81 is exactly:
 #   ACCEPT toRevId=<pending toRevId>
 # Other authors are ignored. An already-accepted revision is not accepted again.
 # The request file still works: commit mission-control-site/data/boosters-accept.request
