@@ -222,6 +222,7 @@ jobs:
           dest=spikes/sp10-viewer/site/mission-control
           mkdir -p "$dest/data" "$dest/fonts"
           cp -a "$src/index.html" "$dest/index.html"
+          cp -a "$src/heritage-reel.mp4" "$dest/heritage-reel.mp4"
           cp -a "$src/mission-control.webmanifest" "$dest/mission-control.webmanifest"
           cp -a \
             "$src/favicon.ico" \
