@@ -1,7 +1,7 @@
 /**
  * Accept signal from the public HullScale issue titled "booster-accept".
  * Uses GITHUB_TOKEN when the workflow provides it. A read failure is a skip.
- * The newest comment by SpacePirate81 must be exactly:
+ * The newest comment by HohmannPirate or SpacePirate81 must be exactly:
  *   ACCEPT toRevId=<pending toRevId>
  * Other authors are ignored. An already-accepted revision is left alone.
  *
@@ -14,17 +14,22 @@ import { createAcceptIo, defaultDataDir } from './accept.mjs'
 import { dataPaths, readJson } from './lib/files.mjs'
 import { runAccept } from './lib/manifest.mjs'
 
-const ISSUE_OWNER = 'SpacePirate81'
+const ISSUE_OWNER = 'HohmannPirate'
 const ISSUE_REPO = 'HullScale'
 const ISSUE_TITLE = 'booster-accept'
-const ACCEPT_AUTHOR = 'SpacePirate81'
+const ACCEPT_AUTHORS = ['HohmannPirate', 'SpacePirate81']
 
 export function acceptCommand(revId) {
   return `ACCEPT toRevId=${revId}`
 }
 
+export function isAcceptAuthor(login) {
+  const normalized = String(login ?? '').toLowerCase()
+  return ACCEPT_AUTHORS.some((author) => author.toLowerCase() === normalized)
+}
+
 export function newestOwnerComment(comments) {
-  const mine = (comments || []).filter((comment) => comment?.user?.login === ACCEPT_AUTHOR)
+  const mine = (comments || []).filter((comment) => isAcceptAuthor(comment?.user?.login))
   mine.sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))
   return mine.at(-1) ?? null
 }
@@ -35,7 +40,7 @@ export function decideAccept({ pendingRev, acceptedRev, commentBody }) {
   if (!pending) return { action: 'skip', reason: 'no pending toRevId' }
   const expected = acceptCommand(pending)
   if (body !== expected) {
-    return { action: 'skip', reason: body ? `newest SpacePirate81 comment is not ${expected}` : 'no SpacePirate81 accept comment' }
+    return { action: 'skip', reason: body ? `newest owner comment is not ${expected}` : 'no owner accept comment' }
   }
   if (String(acceptedRev || '') === pending) {
     return { action: 'skip', reason: 'already accepted', toRevId: pending }

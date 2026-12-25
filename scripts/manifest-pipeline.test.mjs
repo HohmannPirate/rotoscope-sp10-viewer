@@ -8,7 +8,7 @@ import { promisify } from 'node:util'
 import { fileURLToPath } from 'node:url'
 import { createAcceptIo } from './accept.mjs'
 import { checkAcceptRequest } from './accept-request.mjs'
-import { acceptCommand, decideAccept, newestOwnerComment } from './hullscale-accept.mjs'
+import { acceptCommand, decideAccept, isAcceptAuthor, newestOwnerComment } from './hullscale-accept.mjs'
 import { writeJson, readJson } from './lib/files.mjs'
 import { diffBoosters, parseBoostersFromHtml, runAccept, runHourly } from './lib/manifest.mjs'
 import { SANITY_LIMITS, assessManifestUpdate } from './lib/sanity.mjs'
@@ -457,16 +457,37 @@ test('HullScale issue #18 ACCEPT promotes a held diff without copying the hold m
       note: `held for review: ${pending.holdReason}`,
     })
 
+    assert.equal(isAcceptAuthor('HohmannPirate'), true)
+    assert.equal(isAcceptAuthor('hohmannpirate'), true)
+    assert.equal(isAcceptAuthor('SpacePirate81'), true)
+    assert.equal(isAcceptAuthor('spacepirate81'), true)
+    assert.equal(isAcceptAuthor('someone-else'), false)
+
     const ignored = newestOwnerComment([
       { user: { login: 'SpacePirate81' }, created_at: '2026-12-10T00:00:00Z', body: 'looks wrong' },
       { user: { login: 'someone-else' }, created_at: '2026-12-12T00:00:00Z', body: acceptCommand('77') },
       {
-        user: { login: 'SpacePirate81' },
+        user: { login: 'HohmannPirate' },
         created_at: '2026-12-11T00:00:00Z',
         body: acceptCommand('77'),
       },
     ])
     assert.equal(ignored.body, acceptCommand('77'))
+    assert.equal(ignored.user.login, 'HohmannPirate')
+
+    const historical = newestOwnerComment([
+      { user: { login: 'spacepirate81' }, created_at: '2026-12-09T00:00:00Z', body: acceptCommand('77') },
+      { user: { login: 'someone-else' }, created_at: '2026-12-12T00:00:00Z', body: acceptCommand('77') },
+    ])
+    assert.equal(historical.body, acceptCommand('77'))
+    assert.equal(historical.user.login, 'spacepirate81')
+
+    const newestWins = newestOwnerComment([
+      { user: { login: 'SpacePirate81' }, created_at: '2026-12-10T00:00:00Z', body: acceptCommand('70') },
+      { user: { login: 'hohmannpirate' }, created_at: '2026-12-11T00:00:00Z', body: acceptCommand('77') },
+    ])
+    assert.equal(newestWins.body, acceptCommand('77'))
+    assert.equal(newestWins.user.login, 'hohmannpirate')
     const decision = decideAccept({
       pendingRev: '77',
       acceptedRev: '70',

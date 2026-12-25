@@ -16,7 +16,7 @@ export const SOURCE_URL =
 export const SOURCE_TITLE = 'List of Falcon 9 first-stage boosters'
 export const MEDIAWIKI_API = 'https://en.wikipedia.org/w/api.php'
 export const USER_AGENT =
-  'MissionControlBoosterManifest/1.0 (https://github.com/SpacePirate81/rotoscope-sp10-viewer; Falcon 9 booster manifest)'
+  'MissionControlBoosterManifest/1.0 (https://github.com/HohmannPirate/rotoscope-sp10-viewer; Falcon 9 booster manifest)'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const MONTH_INDEX = {
