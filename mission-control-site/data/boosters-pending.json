@@ -1,6 +1,6 @@
 {
-  "wikipediaRevId": "1393443348",
-  "wikipediaRevAt": "2026-12-26T22:38:13Z",
+  "wikipediaRevId": "1393968180",
+  "wikipediaRevAt": "2026-12-30T02:20:01Z",
   "acceptedAt": null,
   "license": "CC BY-SA 4.0",
   "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Falcon_9_first-stage_boosters",
@@ -1149,7 +1149,7 @@
       "orderFlown": 96,
       "sn": "B1088",
       "vers": "F9 B5",
-      "status": "Active",
+      "status": "Active, launch assigned",
       "description": "21 flights, last NROL-132, Dec 5, OCISLY",
       "flights": 21,
       "first": "2024-11-30",

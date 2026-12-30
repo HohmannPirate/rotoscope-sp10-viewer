@@ -1,27 +1,15 @@
 {
-  "fromRevId": "1392454895",
-  "toRevId": "1393443348",
-  "generatedAt": "2026-12-27T00:00:17.082Z",
+  "fromRevId": "1393443348",
+  "toRevId": "1393968180",
+  "generatedAt": "2026-12-30T09:52:17.216Z",
   "changes": [
     {
-      "sn": "B1095",
+      "sn": "B1088",
       "kind": "changed",
       "fields": {
         "status": {
-          "from": "Active, launch assigned",
-          "to": "Active"
-        },
-        "description": {
-          "from": "9 flights, last OneWeb #21, Dec 7, LZ-4",
-          "to": "10 flights, last Starlink 15-21, Dec 26, OCISLY"
-        },
-        "flights": {
-          "from": 9,
-          "to": 10
-        },
-        "last": {
-          "from": "2026-12-07",
-          "to": "2026-12-26"
+          "from": "Active",
+          "to": "Active, launch assigned"
         }
       }
     }
