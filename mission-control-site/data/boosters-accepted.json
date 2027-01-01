@@ -1,7 +1,7 @@
 {
-  "wikipediaRevId": "1393968180",
-  "wikipediaRevAt": "2026-12-30T02:20:01Z",
-  "acceptedAt": "2026-12-30T09:52:17.216Z",
+  "wikipediaRevId": "1394297236",
+  "wikipediaRevAt": "2027-01-01T00:57:31Z",
+  "acceptedAt": "2027-01-01T03:13:45.879Z",
   "license": "CC BY-SA 4.0",
   "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Falcon_9_first-stage_boosters",
   "boosters": [
@@ -1005,7 +1005,7 @@
       "orderFlown": 84,
       "sn": "B1080",
       "vers": "F9 B5",
-      "status": "Active",
+      "status": "Active, launch assigned",
       "description": "30 flights, last LeoSat × 24, Dec 19, ASOG",
       "flights": 30,
       "first": "2023-05-21",
